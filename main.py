@@ -24,6 +24,22 @@ def get_available_room():
             return room_name
         room_num += 1
 
+def remove_user_from_room(sid):
+    if sid not in user_room:
+        return
+    room_name = user_room.pop(sid)
+    username = rooms.get(room_name, {}).pop(sid, 'Someone')
+    leave_room(room_name)
+
+    if room_name in rooms:
+        if len(rooms[room_name]) == 0:
+            del rooms[room_name]
+        else:
+            emit('system_message', {
+                'msg': f"{username} left the room.",
+                'user_count': len(rooms[room_name])
+            }, to=room_name)
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -35,25 +51,29 @@ def handle_join(data):
         return
 
     sid = request.sid
-    # Assign user to an available room
+    remove_user_from_room(sid)
+
     room_name = get_available_room()
-    
     rooms[room_name][sid] = username
     user_room[sid] = room_name
     join_room(room_name)
 
-    # Tell the user which room they joined
     emit('joined_room', {
         'room': room_name,
         'user_count': len(rooms[room_name]),
         'max_users': MAX_USERS_PER_ROOM
     })
 
-    # Notify everyone else in the room
     emit('system_message', {
         'msg': f"{username} joined the room.",
         'user_count': len(rooms[room_name])
     }, to=room_name)
+
+@socketio.on('leave_chat')
+def handle_leave():
+    sid = request.sid
+    remove_user_from_room(sid)
+    emit('left_room')
 
 @socketio.on('send_message')
 def handle_message(data):
@@ -73,20 +93,7 @@ def handle_message(data):
 
 @socketio.on('disconnect')
 def handle_disconnect():
-    sid = request.sid
-    if sid in user_room:
-        room_name = user_room.pop(sid)
-        username = rooms[room_name].pop(sid, 'Someone')
-        leave_room(room_name)
-
-        # If the room is empty, delete it so it can be reused cleanly
-        if len(rooms[room_name]) == 0:
-            del rooms[room_name]
-        else:
-            emit('system_message', {
-                'msg': f"{username} left the room.",
-                'user_count': len(rooms[room_name])
-            }, to=room_name)
+    remove_user_from_room(request.sid)
 
 if __name__ == '__main__':
     socketio.run(app, debug=True, host='0.0.0.0', port=5000)
