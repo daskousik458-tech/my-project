@@ -14,64 +14,38 @@
             justify-content: center;
             align-items: center;
             padding: 16px;
-            transition: background 0.6s ease;
-        }
-
-        /* Screen 1: Japanese Blossom / Sakura Wallpaper */
-        body.theme-japan {
             background:
-                radial-gradient(circle at 18% 22%, rgba(255, 192, 214, 0.72), transparent 42%),
-                radial-gradient(circle at 82% 16%, rgba(255, 240, 246, 0.8), transparent 38%),
-                linear-gradient(160deg, #2b1d2e 0%, #5c3a54 48%, #e8a7bc 100%);
-            color: #2a1924;
+                radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.24), transparent 45%),
+                linear-gradient(180deg, #1b0f18 0%, #4c1d24 42%, #9a3412 78%, #d97706 100%);
+            color: #fff7ed;
             overflow: hidden;
+            position: relative;
         }
 
-        .sakura-layer {
+        /* Full-viewport India Landmarks Template Layer */
+        .india-wallpaper {
             position: fixed;
             inset: 0;
-            pointer-events: none;
             z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
         }
-        .sakura-branch {
+        .india-wallpaper svg {
             position: absolute;
-            top: -12px;
-            right: -18px;
-            width: min(420px, 75vw);
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             opacity: 0.92;
         }
-        .petal {
-            position: absolute;
-            top: -24px;
-            width: 12px;
-            height: 8px;
-            border-radius: 100% 0 100% 0;
-            background: rgba(255, 214, 228, 0.85);
-            animation: fall linear infinite;
+        .wallpaper-scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(18, 9, 12, 0.35) 0%, rgba(18, 9, 12, 0.68) 100%);
         }
-        .petal:nth-child(1) { left: 12%; animation-duration: 9s; animation-delay: 0s; }
-        .petal:nth-child(2) { left: 30%; animation-duration: 11s; animation-delay: -3s; transform: scale(0.8); }
-        .petal:nth-child(3) { left: 54%; animation-duration: 8.5s; animation-delay: -5s; transform: scale(1.15); }
-        .petal:nth-child(4) { left: 73%; animation-duration: 10.5s; animation-delay: -2s; }
-        .petal:nth-child(5) { left: 88%; animation-duration: 12s; animation-delay: -7s; transform: scale(0.75); }
-
-        @keyframes fall {
-            0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.9; }
-            100% { transform: translate3d(-65px, 105vh, 0) rotate(260deg); opacity: 0; }
-        }
-
-        /* Screen 2: Indian Terracotta, Brass & Jali Pattern */
-        body.theme-india {
-            background-color: #2a140e;
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.24), transparent 55%),
-                repeating-linear-gradient(45deg, rgba(217, 119, 6, 0.08) 0px, rgba(217, 119, 6, 0.08) 2px, transparent 2px, transparent 18px),
-                repeating-linear-gradient(-45deg, rgba(194, 65, 12, 0.12) 0px, rgba(194, 65, 12, 0.12) 2px, transparent 2px, transparent 18px);
-            color: #fff7ed;
-            overflow: auto;
-        }
-        body.theme-india .sakura-layer { display: none; }
 
         .card {
             position: relative;
@@ -82,23 +56,14 @@
             padding: 24px;
             display: flex;
             flex-direction: column;
-        }
-
-        body.theme-japan .card {
-            background: rgba(255, 248, 251, 0.88);
+            background: rgba(34, 15, 14, 0.84);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 18px 40px rgba(34, 15, 28, 0.35);
-        }
-
-        body.theme-india .card {
-            background: linear-gradient(180deg, #3b1910 0%, #26100b 100%);
-            border: 1.5px solid #d97706;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(251, 191, 36, 0.22);
+            border: 1.5px solid rgba(251, 191, 36, 0.72);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
         h2 { margin: 0; text-align: center; letter-spacing: 0.3px; }
-        .subtitle { text-align: center; font-size: 14px; margin: 0; opacity: 0.82; }
+        .subtitle { text-align: center; font-size: 14px; margin: 0; color: #fde68a; opacity: 0.9; }
 
         #join-screen { display: flex; flex-direction: column; gap: 12px; }
         .input-row { display: flex; gap: 8px; }
@@ -107,47 +72,40 @@
             flex: 1;
             padding: 12px;
             border-radius: 10px;
+            border: 1px solid #d97706;
+            background: rgba(20, 9, 7, 0.9);
+            color: #fff7ed;
             font-size: 15px;
             outline: none;
         }
-        body.theme-japan input[type="text"] {
-            background: #ffffff;
-            color: #2a1924;
-            border: 1px solid #e5a9be;
-        }
-        body.theme-india input[type="text"] {
-            background: #1b0b07;
-            color: #fff7ed;
-            border: 1px solid #b45309;
-        }
+        input[type="text"]:focus { border-color: #fbbf24; }
 
         button {
             padding: 12px 16px;
             border: none;
             border-radius: 10px;
-            font-weight: 600;
+            background: #d97706;
+            color: #1c0d07;
+            font-weight: 700;
             cursor: pointer;
             font-size: 15px;
         }
-        body.theme-japan button { background: #c24b78; color: #fff; }
-        body.theme-japan button:hover { background: #a83863; }
-        body.theme-japan button.secondary { background: #f3d5e0; color: #532639; }
-
-        body.theme-india button { background: #d97706; color: #1c0d07; }
-        body.theme-india button:hover { background: #f59e0b; }
+        button:hover { background: #f59e0b; }
+        button.secondary { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+        button.secondary:hover { background: rgba(251, 191, 36, 0.32); }
 
         #chat-screen { display: none; flex-direction: column; height: 75vh; max-height: 600px; }
         .chat-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.35);
             padding-bottom: 12px;
             margin-bottom: 12px;
         }
         .badge {
-            background: rgba(245, 158, 11, 0.18);
-            border: 1px solid rgba(251, 191, 36, 0.45);
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.5);
             padding: 4px 10px;
             border-radius: 20px;
             font-size: 13px;
@@ -163,51 +121,114 @@
             margin-bottom: 12px;
         }
         .msg { padding: 9px 13px; border-radius: 12px; max-width: 85%; word-wrap: break-word; font-size: 14px; }
-        .msg.mine { background: #c2410c; color: #fff7ed; align-self: flex-end; border: 1px solid #f59e0b; }
-        .msg.theirs { background: #4c1f14; color: #ffedd5; align-self: flex-start; border: 1px solid rgba(251, 191, 36, 0.25); }
+        .msg.mine { background: #c2410c; color: #fff7ed; align-self: flex-end; border: 1px solid #fbbf24; }
+        .msg.theirs { background: rgba(67, 25, 16, 0.92); color: #ffedd5; align-self: flex-start; border: 1px solid rgba(251, 191, 36, 0.28); }
         .msg .sender { font-size: 11px; opacity: 0.85; margin-bottom: 2px; display: block; }
         .msg.mine .sender { text-align: right; }
-        .system-msg { text-align: center; font-size: 12px; color: #fcd34d; opacity: 0.85; margin: 4px 0; }
+        .system-msg { text-align: center; font-size: 12px; color: #fcd34d; opacity: 0.9; margin: 4px 0; }
 
         .chat-footer {
             margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px solid rgba(251, 191, 36, 0.25);
+            border-top: 1px solid rgba(251, 191, 36, 0.28);
             display: flex;
             justify-content: flex-end;
         }
         .leave-btn {
-            background: #7f1d1d !important;
-            color: #fef2f2 !important;
+            background: #7f1d1d;
+            color: #fef2f2;
             border: 1px solid #f87171;
             padding: 9px 14px;
             font-size: 13px;
         }
-        .leave-btn:hover { background: #991b1b !important; }
+        .leave-btn:hover { background: #991b1b; }
     </style>
 </head>
-<body class="theme-japan">
+<body>
 
-<div class="sakura-layer" aria-hidden="true">
-    <svg class="sakura-branch" viewBox="0 0 420 260" fill="none">
-        <path d="M430 16 C355 58, 290 78, 225 114 C178 140, 128 152, 74 176" stroke="#3b232a" stroke-width="8" stroke-linecap="round"/>
-        <path d="M295 75 C270 112, 248 136, 218 168" stroke="#3b232a" stroke-width="5" stroke-linecap="round"/>
-        <path d="M352 44 C338 22, 326 12, 314 6" stroke="#3b232a" stroke-width="4" stroke-linecap="round"/>
-        <g fill="#ffc2d6">
-            <circle cx="322" cy="48" r="16"/><circle cx="344" cy="60" r="14"/><circle cx="308" cy="70" r="13"/>
-            <circle cx="242" cy="102" r="15"/><circle cx="218" cy="168" r="14"/><circle cx="155" cy="144" r="13"/>
-            <circle cx="94" cy="168" r="12"/><circle cx="378" cy="30" r="15"/>
+<div class="india-wallpaper" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="none">
+        <!-- Sun / Halo -->
+        <circle cx="800" cy="250" r="135" fill="rgba(254, 240, 138, 0.16)"/>
+        <circle cx="800" cy="250" r="88" fill="rgba(251, 191, 36, 0.22)"/>
+
+        <!-- Ground Horizon -->
+        <rect x="0" y="745" width="1600" height="155" fill="#1c0b09"/>
+        <line x1="0" y1="745" x2="1600" y2="745" stroke="rgba(251, 191, 36, 0.45)" stroke-width="2"/>
+
+        <!-- 1. Howrah Bridge (Left-Center Span) -->
+        <g stroke="#240e0b" stroke-width="6" fill="none">
+            <path d="M20 745 C110 560, 210 520, 315 745"/>
+            <path d="M315 745 C405 580, 495 560, 580 745"/>
+            <line x1="170" y1="548" x2="170" y2="745" stroke-width="14"/>
+            <line x1="445" y1="575" x2="445" y2="745" stroke-width="12"/>
+            <path d="M20 660 L580 660" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="3"/>
         </g>
-        <g fill="#fff0f5">
-            <circle cx="326" cy="54" r="6"/><circle cx="245" cy="106" r="5"/><circle cx="220" cy="170" r="5"/>
+
+        <!-- 2. Statue of Unity (Sardar Vallabhbhai Patel) -->
+        <g fill="#1d0c09" stroke="rgba(251, 191, 36, 0.25)" stroke-width="1.5">
+            <rect x="218" y="715" width="64" height="30"/>
+            <path d="M234 715 L238 525 L242 462 L245 436 C245 426, 255 426, 255 436 L258 462 L262 525 L266 715 Z"/>
+            <circle cx="250" cy="416" r="12"/>
+        </g>
+
+        <!-- 3. Qutub Minar -->
+        <g fill="#220e0a" stroke="rgba(251, 191, 36, 0.25)" stroke-width="1.5">
+            <polygon points="560,745 588,745 579,435 569,435"/>
+            <rect x="565" y="655" width="22" height="6" fill="#fbbf24" fill-opacity="0.35"/>
+            <rect x="567" y="575" width="18" height="6" fill="#fbbf24" fill-opacity="0.35"/>
+            <rect x="569" y="500" width="14" height="5" fill="#fbbf24" fill-opacity="0.35"/>
+        </g>
+
+        <!-- 4. Taj Mahal (Center Hero) -->
+        <g fill="#29120e" stroke="rgba(254, 243, 199, 0.45)" stroke-width="1.8">
+            <!-- Base terrace -->
+            <rect x="640" y="710" width="320" height="35"/>
+            <!-- Main mausoleum -->
+            <rect x="715" y="595" width="170" height="115"/>
+            <!-- Central dome & finial -->
+            <path d="M745 595 C745 520, 800 495, 800 468 C800 495, 855 520, 855 595 Z"/>
+            <line x1="800" y1="432" x2="800" y2="470" stroke="#fde68a" stroke-width="3"/>
+            <!-- Side domes -->
+            <path d="M685 635 C685 598, 718 598, 718 635 Z"/>
+            <path d="M882 635 C882 598, 915 598, 915 635 Z"/>
+            <!-- Minarets -->
+            <rect x="652" y="535" width="12" height="175"/>
+            <rect x="692" y="560" width="10" height="150"/>
+            <rect x="898" y="560" width="10" height="150"/>
+            <rect x="936" y="535" width="12" height="175"/>
+        </g>
+
+        <!-- 5. Victoria Memorial (Kolkata) -->
+        <g fill="#230e0b" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1.5">
+            <rect x="1010" y="655" width="195" height="90"/>
+            <path d="M1065 655 C1065 592, 1150 592, 1150 655 Z"/>
+            <line x1="1107.5" y1="565" x2="1107.5" y2="598" stroke="#fde68a" stroke-width="2.5"/>
+            <rect x="1024" y="620" width="10" height="35"/>
+            <rect x="1181" y="620" width="10" height="35"/>
+        </g>
+
+        <!-- 6. India Gate -->
+        <g fill="#1e0c09" stroke="rgba(251, 191, 36, 0.3)" stroke-width="1.5">
+            <rect x="1235" y="645" width="110" height="100"/>
+            <path d="M1268 745 L1268 692 A22 22 0 0 1 1312 692 L1312 745 Z" fill="#4c1d24"/>
+            <rect x="1245" y="633" width="90" height="12"/>
+        </g>
+
+        <!-- 7. Gateway of India -->
+        <g fill="#190907" stroke="rgba(251, 191, 36, 0.32)" stroke-width="1.5">
+            <rect x="1380" y="655" width="175" height="90"/>
+            <path d="M1432 745 L1432 686 A35 35 0 0 1 1502 686 L1502 745 Z" fill="#4c1d24"/>
+            <rect x="1390" y="628" width="16" height="27"/>
+            <rect x="1529" y="628" width="16" height="27"/>
         </g>
     </svg>
-    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
 </div>
+<div class="wallpaper-scrim" aria-hidden="true"></div>
 
 <div class="card">
     <div id="join-screen">
-        <h2>桜 • Random Chat Rooms</h2>
+        <h2>भारत • Random Chat Rooms</h2>
         <p class="subtitle">No login required. Max 5 people per room.</p>
         <div class="input-row">
             <input type="text" id="username-input" placeholder="Enter a username..." maxlength="20">
@@ -259,8 +280,6 @@
     }
 
     socket.on('joined_room', (data) => {
-        document.body.classList.remove('theme-japan');
-        document.body.classList.add('theme-india');
         document.getElementById('join-screen').style.display = 'none';
         document.getElementById('chat-screen').style.display = 'flex';
         document.getElementById('room-title').innerText = `✦ ${data.room}`;
@@ -270,8 +289,6 @@
     });
 
     socket.on('left_room', () => {
-        document.body.classList.remove('theme-india');
-        document.body.classList.add('theme-japan');
         document.getElementById('chat-screen').style.display = 'none';
         document.getElementById('join-screen').style.display = 'flex';
         document.getElementById('messages').innerHTML = '';
