@@ -7,40 +7,208 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
     <style>
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: #121212; color: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .card { background: #1e1e1e; width: 100%; max-width: 480px; border-radius: 12px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
-        h2 { margin-top: 0; text-align: center; }
-        
-        /* Join Screen */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            transition: background 0.6s ease;
+        }
+
+        /* Screen 1: Japanese Blossom / Sakura Wallpaper */
+        body.theme-japan {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 192, 214, 0.72), transparent 42%),
+                radial-gradient(circle at 82% 16%, rgba(255, 240, 246, 0.8), transparent 38%),
+                linear-gradient(160deg, #2b1d2e 0%, #5c3a54 48%, #e8a7bc 100%);
+            color: #2a1924;
+            overflow: hidden;
+        }
+
+        .sakura-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .sakura-branch {
+            position: absolute;
+            top: -12px;
+            right: -18px;
+            width: min(420px, 75vw);
+            opacity: 0.92;
+        }
+        .petal {
+            position: absolute;
+            top: -24px;
+            width: 12px;
+            height: 8px;
+            border-radius: 100% 0 100% 0;
+            background: rgba(255, 214, 228, 0.85);
+            animation: fall linear infinite;
+        }
+        .petal:nth-child(1) { left: 12%; animation-duration: 9s; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 30%; animation-duration: 11s; animation-delay: -3s; transform: scale(0.8); }
+        .petal:nth-child(3) { left: 54%; animation-duration: 8.5s; animation-delay: -5s; transform: scale(1.15); }
+        .petal:nth-child(4) { left: 73%; animation-duration: 10.5s; animation-delay: -2s; }
+        .petal:nth-child(5) { left: 88%; animation-duration: 12s; animation-delay: -7s; transform: scale(0.75); }
+
+        @keyframes fall {
+            0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            100% { transform: translate3d(-65px, 105vh, 0) rotate(260deg); opacity: 0; }
+        }
+
+        /* Screen 2: Indian Terracotta, Brass & Jali Pattern */
+        body.theme-india {
+            background-color: #2a140e;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.24), transparent 55%),
+                repeating-linear-gradient(45deg, rgba(217, 119, 6, 0.08) 0px, rgba(217, 119, 6, 0.08) 2px, transparent 2px, transparent 18px),
+                repeating-linear-gradient(-45deg, rgba(194, 65, 12, 0.12) 0px, rgba(194, 65, 12, 0.12) 2px, transparent 2px, transparent 18px);
+            color: #fff7ed;
+            overflow: auto;
+        }
+        body.theme-india .sakura-layer { display: none; }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.theme-japan .card {
+            background: rgba(255, 248, 251, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 18px 40px rgba(34, 15, 28, 0.35);
+        }
+
+        body.theme-india .card {
+            background: linear-gradient(180deg, #3b1910 0%, #26100b 100%);
+            border: 1.5px solid #d97706;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(251, 191, 36, 0.22);
+        }
+
+        h2 { margin: 0; text-align: center; letter-spacing: 0.3px; }
+        .subtitle { text-align: center; font-size: 14px; margin: 0; opacity: 0.82; }
+
         #join-screen { display: flex; flex-direction: column; gap: 12px; }
         .input-row { display: flex; gap: 8px; }
-        input[type="text"] { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 15px; outline: none; }
-        input[type="text"]:focus { border-color: #4f46e5; }
-        button { padding: 12px 16px; border: none; border-radius: 8px; background: #4f46e5; color: white; font-weight: 600; cursor: pointer; font-size: 15px; }
-        button:hover { background: #4338ca; }
-        button.secondary { background: #333; }
-        button.secondary:hover { background: #444; }
 
-        /* Chat Screen */
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+        body.theme-japan input[type="text"] {
+            background: #ffffff;
+            color: #2a1924;
+            border: 1px solid #e5a9be;
+        }
+        body.theme-india input[type="text"] {
+            background: #1b0b07;
+            color: #fff7ed;
+            border: 1px solid #b45309;
+        }
+
+        button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        body.theme-japan button { background: #c24b78; color: #fff; }
+        body.theme-japan button:hover { background: #a83863; }
+        body.theme-japan button.secondary { background: #f3d5e0; color: #532639; }
+
+        body.theme-india button { background: #d97706; color: #1c0d07; }
+        body.theme-india button:hover { background: #f59e0b; }
+
         #chat-screen { display: none; flex-direction: column; height: 75vh; max-height: 600px; }
-        .chat-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 12px; margin-bottom: 12px; }
-        .badge { background: #2a2a2a; padding: 4px 10px; border-radius: 20px; font-size: 13px; color: #a5b4fc; }
-        #messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; margin-bottom: 12px; }
-        .msg { padding: 8px 12px; border-radius: 8px; max-width: 85%; word-wrap: break-word; font-size: 14px; }
-        .msg.mine { background: #4f46e5; align-self: flex-end; }
-        .msg.theirs { background: #2a2a2a; align-self: flex-start; }
-        .msg .sender { font-size: 11px; color: #ccc; margin-bottom: 2px; display: block; }
-        .msg.mine .sender { color: #e0e7ff; text-align: right; }
-        .system-msg { text-align: center; font-size: 12px; color: #888; margin: 4px 0; }
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        .badge {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #fde68a;
+        }
+        #messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+            margin-bottom: 12px;
+        }
+        .msg { padding: 9px 13px; border-radius: 12px; max-width: 85%; word-wrap: break-word; font-size: 14px; }
+        .msg.mine { background: #c2410c; color: #fff7ed; align-self: flex-end; border: 1px solid #f59e0b; }
+        .msg.theirs { background: #4c1f14; color: #ffedd5; align-self: flex-start; border: 1px solid rgba(251, 191, 36, 0.25); }
+        .msg .sender { font-size: 11px; opacity: 0.85; margin-bottom: 2px; display: block; }
+        .msg.mine .sender { text-align: right; }
+        .system-msg { text-align: center; font-size: 12px; color: #fcd34d; opacity: 0.85; margin: 4px 0; }
+
+        .chat-footer {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(251, 191, 36, 0.25);
+            display: flex;
+            justify-content: flex-end;
+        }
+        .leave-btn {
+            background: #7f1d1d !important;
+            color: #fef2f2 !important;
+            border: 1px solid #f87171;
+            padding: 9px 14px;
+            font-size: 13px;
+        }
+        .leave-btn:hover { background: #991b1b !important; }
     </style>
 </head>
-<body>
+<body class="theme-japan">
+
+<div class="sakura-layer" aria-hidden="true">
+    <svg class="sakura-branch" viewBox="0 0 420 260" fill="none">
+        <path d="M430 16 C355 58, 290 78, 225 114 C178 140, 128 152, 74 176" stroke="#3b232a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M295 75 C270 112, 248 136, 218 168" stroke="#3b232a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M352 44 C338 22, 326 12, 314 6" stroke="#3b232a" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#ffc2d6">
+            <circle cx="322" cy="48" r="16"/><circle cx="344" cy="60" r="14"/><circle cx="308" cy="70" r="13"/>
+            <circle cx="242" cy="102" r="15"/><circle cx="218" cy="168" r="14"/><circle cx="155" cy="144" r="13"/>
+            <circle cx="94" cy="168" r="12"/><circle cx="378" cy="30" r="15"/>
+        </g>
+        <g fill="#fff0f5">
+            <circle cx="326" cy="54" r="6"/><circle cx="245" cy="106" r="5"/><circle cx="220" cy="170" r="5"/>
+        </g>
+    </svg>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+</div>
 
 <div class="card">
-    <!-- Join Screen -->
     <div id="join-screen">
-        <h2>Random Chat Rooms</h2>
-        <p style="text-align: center; color: #aaa; font-size: 14px; margin: 0;">No login required. Max 5 people per room.</p>
+        <h2>桜 • Random Chat Rooms</h2>
+        <p class="subtitle">No login required. Max 5 people per room.</p>
         <div class="input-row">
             <input type="text" id="username-input" placeholder="Enter a username..." maxlength="20">
             <button class="secondary" onclick="generateRandomName()" title="Random Name">🎲</button>
@@ -48,7 +216,6 @@
         <button onclick="joinChat()">Join a Room</button>
     </div>
 
-    <!-- Chat Screen -->
     <div id="chat-screen">
         <div class="chat-header">
             <strong id="room-title">Room</strong>
@@ -58,6 +225,9 @@
         <div class="input-row">
             <input type="text" id="message-input" placeholder="Type a message..." onkeypress="handleKey(event)">
             <button onclick="sendMessage()">Send</button>
+        </div>
+        <div class="chat-footer">
+            <button class="leave-btn" onclick="leaveRoom()">Leave Room</button>
         </div>
     </div>
 </div>
@@ -75,8 +245,6 @@
         const num = Math.floor(Math.random() * 900) + 100;
         document.getElementById('username-input').value = `${adj}${noun}${num}`;
     }
-
-    // Generate one on load so it's ready immediately
     generateRandomName();
 
     function joinChat() {
@@ -86,12 +254,28 @@
         socket.emit('join_chat', { username: myUsername });
     }
 
+    function leaveRoom() {
+        socket.emit('leave_chat');
+    }
+
     socket.on('joined_room', (data) => {
+        document.body.classList.remove('theme-japan');
+        document.body.classList.add('theme-india');
         document.getElementById('join-screen').style.display = 'none';
         document.getElementById('chat-screen').style.display = 'flex';
-        document.getElementById('room-title').innerText = data.room;
+        document.getElementById('room-title').innerText = `✦ ${data.room}`;
         document.getElementById('user-count').innerText = `${data.user_count} / ${data.max_users}`;
+        document.getElementById('messages').innerHTML = '';
         document.getElementById('message-input').focus();
+    });
+
+    socket.on('left_room', () => {
+        document.body.classList.remove('theme-india');
+        document.body.classList.add('theme-japan');
+        document.getElementById('chat-screen').style.display = 'none';
+        document.getElementById('join-screen').style.display = 'flex';
+        document.getElementById('messages').innerHTML = '';
+        generateRandomName();
     });
 
     socket.on('system_message', (data) => {
@@ -107,17 +291,13 @@
     socket.on('receive_message', (data) => {
         const messages = document.getElementById('messages');
         const isMine = data.sid === socket.id;
-        
         const div = document.createElement('div');
         div.className = `msg ${isMine ? 'mine' : 'theirs'}`;
-        
         const sender = document.createElement('span');
         sender.className = 'sender';
         sender.innerText = isMine ? 'You' : data.username;
-        
         const text = document.createElement('span');
         text.innerText = data.message;
-
         div.appendChild(sender);
         div.appendChild(text);
         messages.appendChild(div);
